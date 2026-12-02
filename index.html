@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nhà phố The Infinity – Meyhomes Capital Phú Quốc</title>
-<meta name="description" content="Nhà phố 104 m² đất, 3 tầng + tum tại The Infinity, Meyhomes Capital Phú Quốc. Cạnh ga LRT số 4, đô thị đã có cư dân. Để lại thông tin để nhận bảng giá và chính sách mới nhất.">
+<meta name="description" content="Nhà phố 104 m² đất, 3 tầng + tum tại The Infinity, Meyhomes Capital Phú Quốc. Cạnh ga LRT số 4, đô thị đã có cư dân. Nhắn Zalo để nhận bảng giá và chính sách mới nhất.">
 <meta property="og:title" content="Nhà phố The Infinity – Meyhomes Capital Phú Quốc">
 <meta property="og:description" content="Nhà phố 104 m² đất, mặt tiền 6,5 m, cạnh ga LRT số 4. Nhận bảng giá và chính sách thanh toán.">
 <meta property="og:type" content="website">
@@ -64,6 +64,9 @@ p{margin:0 0 1em}
 .form .consent{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;font-size:.85rem;color:var(--muted);margin:1rem 0}
 .form .consent input{margin-top:.25rem}
 .form .btn-block{background:var(--brand);color:var(--brand-ink);margin-top:.4rem}
+.btn-zalo{background:#0068ff;color:#fff;margin-top:1rem}
+.btn-ghost-dark{background:transparent;color:var(--brand);border:1.5px solid var(--brand);margin-top:.7rem}
+.contact .small{margin:1rem 0 0;font-size:.85rem}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .status{min-height:1.4em;margin:.8rem 0 0;font-size:.95rem}
 .status.ok{color:#1c7a4a}.status.err{color:#b3261e}
@@ -150,7 +153,7 @@ footer{padding:28px 0 40px;font-size:.8rem;color:var(--muted)}
       <h1>Nhà phố 104 m² cạnh ga LRT số 4, trong đại đô thị đã có người ở</h1>
       <p class="lead">Mặt tiền 6,5 m, 3 tầng + tum, sở hữu lâu dài. Đóng trước khoảng 3,6 tỷ, phần còn lại đóng khi nhận nhà và khi có sổ.</p>
       <div class="cta-row">
-        <a class="btn btn-accent" href="#dang-ky">Nhận bảng giá và chính sách</a>
+        <a class="btn btn-accent" href="#dang-ky">Nhận bảng giá qua Zalo</a>
         <a class="btn btn-ghost" href="#thong-so">Xem thông số căn</a>
       </div>
       <ul class="chips">
@@ -258,54 +261,18 @@ footer{padding:28px 0 40px;font-size:.8rem;color:var(--muted)}
 <section class="final">
   <div class="wrap signup">
     <div class="signup-copy">
-      <p class="eyebrow">Để lại thông tin</p>
+      <p class="eyebrow">Liên hệ tư vấn</p>
       <h2>Nhận bảng giá, mặt bằng và chính sách mới nhất</h2>
-      <p class="lead">Đội kinh doanh sẽ gọi lại trong thời gian sớm nhất để gửi bảng giá, chính sách thanh toán và mặt bằng căn.</p>
+      <p class="lead">Nhắn Zalo để được gửi bảng giá, chính sách thanh toán và mặt bằng căn trong thời gian sớm nhất.</p>
       <p id="contact-line"></p>
     </div>
-    <form class="card form" id="dang-ky" novalidate>
-      <h2>Để lại thông tin</h2>
-      
-
-      <label>Họ và tên
-        <input name="name" type="text" autocomplete="name" required placeholder="Nguyễn Văn A">
-      </label>
-      <label>Số điện thoại (Zalo)
-        <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="09xx xxx xxx">
-      </label>
-      <label>Vốn dự kiến đóng trước
-        <select name="budget">
-          <option value="">Chọn mức phù hợp</option>
-          <option>Dưới 3 tỷ</option>
-          <option>3 – 4 tỷ</option>
-          <option>4 – 6 tỷ</option>
-          <option>Trên 6 tỷ</option>
-          <option>Chưa rõ, cần tư vấn</option>
-        </select>
-      </label>
-      <label>Mục đích
-        <select name="purpose">
-          <option value="">Chọn mục đích</option>
-          <option>Đầu tư cho thuê</option>
-          <option>Kinh doanh tầng 1</option>
-          <option>Căn nhà thứ hai để ở</option>
-          <option>Đang tìm hiểu</option>
-        </select>
-      </label>
-      <label>Ghi chú (không bắt buộc)
-        <textarea name="note" rows="2" placeholder="Giờ tiện nhận cuộc gọi, câu hỏi cần giải đáp..."></textarea>
-      </label>
-
-      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-      <label class="consent">
-        <input type="checkbox" name="consent" required>
-        <span>Tôi đồng ý để đội kinh doanh liên hệ qua điện thoại/Zalo theo thông tin trên.</span>
-      </label>
-
-      <button class="btn btn-block" type="submit" id="submit-btn">Gửi thông tin</button>
-      <p class="status" id="form-status" role="status" aria-live="polite"></p>
-    </form>
+    <div class="card form contact" id="dang-ky">
+      <h2>Nhắn Zalo để nhận bảng giá</h2>
+      <p class="muted">Đội kinh doanh Sky Realty phản hồi và gửi bảng giá, chính sách thanh toán, mặt bằng căn.</p>
+      <a class="btn btn-zalo btn-block" href="https://zalo.me/0327102718" target="_blank" rel="noopener">Chat Zalo 0327 102 718</a>
+      <a class="btn btn-ghost-dark btn-block" href="tel:0327102718">Gọi 0327 102 718</a>
+      <p class="muted small">Gợi ý tin nhắn: "Tôi muốn nhận bảng giá nhà phố The Infinity".</p>
+    </div>
   </div>
 </section>
 
@@ -316,7 +283,5 @@ footer{padding:28px 0 40px;font-size:.8rem;color:var(--muted)}
   </div>
 </footer>
 
-<script src="config.js"></script>
-<script src="main.js"></script>
 </body>
 </html>
