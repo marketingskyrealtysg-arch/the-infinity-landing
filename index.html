@@ -135,6 +135,19 @@ footer{padding:28px 0 40px;font-size:.8rem;color:var(--muted)}
   .gallery .g-big img{aspect-ratio:21/9}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gallery img,.btn{transition:none}}
+.plan-box{display:grid;gap:22px}
+.plan-facts{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:10px}
+.plan-facts li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.plan-facts b{display:block;font-size:1.3rem;color:var(--brand)}
+.plan-facts span{color:var(--muted);font-size:.9rem}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:.5rem 1.1rem;font:600 .95rem/1 inherit;cursor:pointer}
+.tab.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.plan-view{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px;display:grid;place-items:center;min-height:240px}
+.plan-view img{width:100%;max-height:420px;object-fit:contain}
+.plan-note{margin:.8rem 0 0;color:var(--muted)}
+@media (min-width:760px){.plan-box{grid-template-columns:.7fr 1.3fr;align-items:start}}
 </style>
 </head>
 <body>
@@ -186,6 +199,36 @@ footer{padding:28px 0 40px;font-size:.8rem;color:var(--muted)}
       <figure><img src="anh-canh-quan.jpg" alt="Phối cảnh cảnh quan vườn ven sông Mey" loading="lazy"><figcaption>Cảnh quan vườn ven sông</figcaption></figure>
     </div>
     <p class="fineprint">Hình ảnh phối cảnh của chủ đầu tư, chỉ mang tính minh họa.</p>
+  </div>
+</section>
+
+<section class="section" id="mat-bang">
+  <div class="wrap">
+    <p class="eyebrow">Mặt bằng căn</p>
+    <h2 class="sec-title">High Connect 1: 104 m² đất, 3 tầng + tum</h2>
+    <div class="plan-box">
+      <div class="plan-side">
+        <ul class="plan-facts">
+          <li><b>104 m²</b><span>Diện tích lô đất</span></li>
+          <li><b>233,96 m²</b><span>Tổng diện tích xây dựng</span></li>
+          <li><b>3 tầng + 1 tum</b><span>Mỗi sàn rộng 6,5 m, sâu khoảng 11 m</span></li>
+        </ul>
+        <p class="muted">Đại diện cho dãy IFC và IFD. Diện tích là số đo đạc ước tính của căn điển hình.</p>
+      </div>
+      <div class="plan-main">
+        <div class="tabs" role="tablist">
+          <button class="tab on" role="tab" aria-selected="true" data-t="1">Tầng 1</button>
+          <button class="tab" role="tab" aria-selected="false" data-t="2">Tầng 2</button>
+          <button class="tab" role="tab" aria-selected="false" data-t="3">Tầng 3</button>
+          <button class="tab" role="tab" aria-selected="false" data-t="4">Tầng tum</button>
+        </div>
+        <div class="plan-view">
+          <img id="plan-img" src="mat-bang-tang-1.jpg" alt="Mặt bằng tầng 1 căn High Connect 1" loading="lazy">
+        </div>
+        <p class="plan-note" id="plan-note">Mặt bằng thoáng, bố trí minh họa dạng quán cà phê. Hai đầu nhà có sân rộng 3 m và 2 m.</p>
+      </div>
+    </div>
+    <p class="fineprint">Mặt bằng và nội thất chỉ mang tính minh họa, có thể thay đổi theo phê duyệt của cơ quan có thẩm quyền. Thông số chính thức theo văn bản ký kết giữa Bên Bán và Bên Mua.</p>
   </div>
 </section>
 
@@ -285,5 +328,24 @@ footer{padding:28px 0 40px;font-size:.8rem;color:var(--muted)}
   </div>
 </footer>
 
+<script>
+(function(){
+  var notes={
+    "1":["mat-bang-tang-1.jpg","Tầng 1","Mặt bằng thoáng, bố trí minh họa dạng quán cà phê. Hai đầu nhà có sân rộng 3 m và 2 m."],
+    "2":["mat-bang-tang-2.jpg","Tầng 2","Khu sinh hoạt chung: phòng khách, bếp, bàn ăn và vệ sinh."],
+    "3":["mat-bang-tang-3.jpg","Tầng 3","3 phòng ngủ cùng khu vệ sinh."],
+    "4":["mat-bang-tang-tum.jpg","Tầng tum","Sân thượng rộng, có cầu thang lên từ tầng 3."]
+  };
+  var img=document.getElementById("plan-img"),note=document.getElementById("plan-note");
+  document.querySelectorAll(".tab").forEach(function(b){
+    b.addEventListener("click",function(){
+      var n=notes[b.dataset.t];
+      document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on");x.setAttribute("aria-selected","false")});
+      b.classList.add("on");b.setAttribute("aria-selected","true");
+      img.src=n[0];img.alt="Mặt bằng "+n[1].toLowerCase()+" căn High Connect 1";note.textContent=n[2];
+    });
+  });
+})();
+</script>
 </body>
 </html>
