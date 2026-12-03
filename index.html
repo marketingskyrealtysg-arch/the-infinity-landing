@@ -337,11 +337,27 @@ footer{padding:28px 0 40px;font-size:.8rem;color:var(--muted)}
       <p id="contact-line"></p>
     </div>
     <div class="card form contact" id="dang-ky">
-      <h2>Nhắn Zalo để nhận bảng giá</h2>
-      <p class="muted">Đội kinh doanh Sky Realty phản hồi và gửi bảng giá, chính sách thanh toán, mặt bằng căn.</p>
-      <a class="btn btn-zalo btn-block" href="https://zalo.me/0327102718" target="_blank" rel="noopener">Chat Zalo 0327 102 718</a>
+      <h2>Để lại thông tin, nhận bảng giá ngay</h2>
+      <p class="muted">Đội kinh doanh Sky Realty sẽ gọi hoặc nhắn Zalo cho bạn sớm nhất.</p>
+      <form id="lead-form" novalidate>
+        <label for="lf-name">Họ tên</label>
+        <input type="text" id="lf-name" name="name" autocomplete="name" required>
+        <label for="lf-phone">Số điện thoại</label>
+        <input type="tel" id="lf-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="Ví dụ 0901234567" required>
+        <label for="lf-need">Bạn quan tâm</label>
+        <select id="lf-need" name="need">
+          <option value="Nhận bảng giá">Nhận bảng giá</option>
+          <option value="Chính sách thanh toán">Chính sách thanh toán</option>
+          <option value="Mặt bằng căn">Mặt bằng căn</option>
+          <option value="Đặt lịch xem dự án">Đặt lịch xem dự án</option>
+        </select>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <label class="consent"><input type="checkbox" id="lf-consent" required> Tôi đồng ý để Sky Realty liên hệ qua điện thoại hoặc Zalo theo số tôi cung cấp.</label>
+        <button class="btn btn-block" type="submit" id="lf-btn">Nhận bảng giá</button>
+        <p class="status" id="lf-status" role="status" aria-live="polite"></p>
+      </form>
+      <a class="btn btn-zalo btn-block" href="https://zalo.me/0327102718" target="_blank" rel="noopener">Hoặc chat Zalo 0327 102 718</a>
       <a class="btn btn-ghost-dark btn-block" href="tel:0327102718">Gọi 0327 102 718</a>
-      <p class="muted small">Gợi ý tin nhắn: "Tôi muốn nhận bảng giá nhà phố The Infinity".</p>
     </div>
   </div>
 </section>
@@ -369,6 +385,33 @@ footer{padding:28px 0 40px;font-size:.8rem;color:var(--muted)}
       b.classList.add("on");b.setAttribute("aria-selected","true");
       img.src=n[0];img.alt="Mặt bằng "+n[1].toLowerCase()+" căn High Connect 1";note.textContent=n[2];
     });
+  });
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById("lead-form");
+  if(!f)return;
+  var st=document.getElementById("lf-status"),btn=document.getElementById("lf-btn");
+  function say(m,k){st.textContent=m;st.className="status "+(k||"");}
+  var p=new URLSearchParams(location.search),utm=[];
+  ["utm_source","utm_medium","utm_campaign","utm_content","fbclid"].forEach(function(k){if(p.get(k))utm.push(k+"="+p.get(k));});
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=f.name.value.trim(),phone=f.phone.value.replace(/[\s.\-()]/g,"");
+    f.name.classList.remove("invalid");f.phone.classList.remove("invalid");
+    if(name.length<2){f.name.classList.add("invalid");return say("Vui lòng nhập họ tên.","err");}
+    if(!/^(\+?84|0)\d{9}$/.test(phone)){f.phone.classList.add("invalid");return say("Số điện thoại chưa đúng (ví dụ 0901234567).","err");}
+    if(!document.getElementById("lf-consent").checked)return say("Vui lòng đồng ý để được liên hệ.","err");
+    btn.disabled=true;say("Đang gửi...");
+    fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name,phone:phone,need:f.need.value,website:f.website.value,utm:utm.join("&")})})
+      .then(function(r){return r.json().catch(function(){return{};}).then(function(j){return{ok:r.ok&&j.ok};});})
+      .then(function(res){
+        if(res.ok){f.reset();say("Đã nhận thông tin. Đội kinh doanh sẽ liên hệ bạn sớm.","ok");}
+        else say("Chưa gửi được. Vui lòng nhắn Zalo 0327 102 718 để được hỗ trợ.","err");
+      })
+      .catch(function(){say("Chưa gửi được. Vui lòng nhắn Zalo 0327 102 718 để được hỗ trợ.","err");})
+      .then(function(){btn.disabled=false;});
   });
 })();
 </script>
